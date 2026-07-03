@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梅花易数 · 古典命理占卜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="paper-texture"></div>
+    <div class="container">
+        <header class="header">
+            <div class="header-ornament">☰</div>
+            <h1 class="title">梅花易数</h1>
+            <p class="subtitle">宋代邵雍所创 · 以数起卦 · 以象断事</p>
+            <div class="header-ornament">☷</div>
+        </header>
+
+        <section id="form-section" class="form-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <span class="form-icon">☯</span>
+                    <h2>诚心起卦</h2>
+                    <p class="form-desc">请输入您的生辰信息，以梅花易数为您占卜运势</p>
+                </div>
+                <form id="divination-form" class="form">
+                    <div class="form-group">
+                        <label for="name"><span class="label-icon">姓</span>姓名</label>
+                        <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="label-icon">性</span>性别</label>
+                        <div class="radio-group">
+                            <label class="radio-label"><input type="radio" name="gender" value="male" required><span class="radio-custom"></span>男</label>
+                            <label class="radio-label"><input type="radio" name="gender" value="female"><span class="radio-custom"></span>女</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="birthdate"><span class="label-icon">辰</span>出生日期</label>
+                        <input type="date" id="birthdate" name="birthdate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="birthtime"><span class="label-icon">时</span>出生时辰</label>
+                        <select id="birthtime" name="birthtime" required>
+                            <option value="">请选择时辰</option>
+                            <option value="1">子时 (23:00-01:00)</option>
+                            <option value="2">丑时 (01:00-03:00)</option>
+                            <option value="3">寅时 (03:00-05:00)</option>
+                            <option value="4">卯时 (05:00-07:00)</option>
+                            <option value="5">辰时 (07:00-09:00)</option>
+                            <option value="6">巳时 (09:00-11:00)</option>
+                            <option value="7">午时 (11:00-13:00)</option>
+                            <option value="8">未时 (13:00-15:00)</option>
+                            <option value="9">申时 (15:00-17:00)</option>
+                            <option value="10">酉时 (17:00-19:00)</option>
+                            <option value="11">戌时 (19:00-21:00)</option>
+                            <option value="12">亥时 (21:00-23:00)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn"><span class="btn-icon">☯</span>开始起卦</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="loading-section" class="loading-section hidden">
+            <div class="loading-content">
+                <div class="taiji-container">
+                    <div class="taiji">
+                        <div class="taiji-yang"></div>
+                        <div class="taiji-yin"></div>
+                    </div>
+                </div>
+                <p class="loading-text">卦象生成中...</p>
+                <div class="loading-dots"><span>·</span><span>·</span><span>·</span></div>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="result-card hexagram-overview">
+                <h2 class="card-title"><span class="title-deco">☰</span>卦象总览<span class="title-deco">☷</span></h2>
+                <div class="hexagram-grid">
+                    <div class="hexagram-item">
+                        <h3>本卦</h3>
+                        <div class="hexagram-display" id="primary-hexagram"><div class="hexagram-lines"></div></div>
+                        <p class="hexagram-name" id="primary-name"></p>
+                        <p class="hexagram-desc" id="primary-desc"></p>
+                    </div>
+                    <div class="hexagram-arrow">→</div>
+                    <div class="hexagram-item">
+                        <h3>互卦</h3>
+                        <div class="hexagram-display" id="mutual-hexagram"><div class="hexagram-lines"></div></div>
+                        <p class="hexagram-name" id="mutual-name"></p>
+                        <p class="hexagram-desc" id="mutual-desc"></p>
+                    </div>
+                    <div class="hexagram-arrow">→</div>
+                    <div class="hexagram-item">
+                        <h3>变卦</h3>
+                        <div class="hexagram-display" id="changed-hexagram"><div class="hexagram-lines"></div></div>
+                        <p class="hexagram-name" id="changed-name"></p>
+                        <p class="hexagram-desc" id="changed-desc"></p>
+                    </div>
+                </div>
+                <div class="moving-line-info">
+                    <p>动爻：<span id="moving-line-num"></span></p>
+                    <p id="moving-line-text"></p>
+                </div>
+            </div>
+
+            <div class="result-card five-elements">
+                <h2 class="card-title"><span class="title-deco">金</span>五行分析<span class="title-deco">木</span></h2>
+                <div class="elements-analysis">
+                    <div class="element-pair">
+                        <div class="element-card body-element">
+                            <h3>体卦（主）</h3>
+                            <div class="element-symbol" id="body-element"></div>
+                            <p id="body-element-name"></p>
+                        </div>
+                        <div class="element-relation" id="element-relation">
+                            <div class="relation-symbol"></div>
+                            <p class="relation-text"></p>
+                        </div>
+                        <div class="element-card use-element">
+                            <h3>用卦（客）</h3>
+                            <div class="element-symbol" id="use-element"></div>
+                            <p id="use-element-name"></p>
+                        </div>
+                    </div>
+                    <div class="fortune-indicator">
+                        <h3>吉凶判断</h3>
+                        <div class="fortune-badge" id="fortune-badge"><span class="fortune-text"></span></div>
+                        <p class="fortune-explanation" id="fortune-explanation"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card fortune-details">
+                <h2 class="card-title"><span class="title-deco">福</span>综合运势<span class="title-deco">禄</span></h2>
+                <div class="fortune-grid">
+                    <div class="fortune-item"><div class="fortune-icon">👤</div><h3>性格分析</h3><p id="personality-text"></p></div>
+                    <div class="fortune-item"><div class="fortune-icon">💼</div><h3>事业财运</h3><p id="career-text"></p></div>
+                    <div class="fortune-item"><div class="fortune-icon">💕</div><h3>感情姻缘</h3><p id="love-text"></p></div>
+                    <div class="fortune-item"><div class="fortune-icon">🏥</div><h3>健康建议</h3><p id="health-text"></p></div>
+                </div>
+            </div>
+
+            <div class="result-card advice-section">
+                <h2 class="card-title"><span class="title-deco">道</span>趋吉避凶<span class="title-deco">德</span></h2>
+                <div class="advice-list" id="advice-list"></div>
+            </div>
+
+            <div class="restart-section">
+                <button id="restart-btn" class="restart-btn"><span>重新起卦</span></button>
+            </div>
+
+            <footer class="disclaimer">
+                <p>⚠️ 免责声明：本占卜仅供娱乐与文化探索之用</p>
+                <p>所有数据均在您的浏览器本地处理，不会上传至任何服务器</p>
+            </footer>
+        </section>
+    </div>
+    <script src="hexagram-library.js"></script>
+    <script src="numerology-algorithm.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
